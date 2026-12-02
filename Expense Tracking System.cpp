@@ -4,6 +4,7 @@
 #include <limits>    // For numeric_limits
 #include <iomanip>   // For formatting output
 #include <stdexcept> // For standard exceptions
+#include <cctype>   // For username validation
 
 using namespace std;
 
@@ -18,6 +19,7 @@ void ViewExpenses(const string& username);
 void DeleteExpense(const string& username);
 void TotalExpenses(const string& username);
 void HandleInvalidInput(int maxChoice);
+bool IsValidUsername(const string& username);
 Category GetCategory();
 string CategoryToString(Category cat);
 
@@ -44,10 +46,7 @@ void StartingMenu() {
                 LoginMenu();	// Calls Login menu function
                 break;
             case 3:
-                cout << "\nFOR ANY QUERIES, PLEASE CONTACT:\n";
-                cout << left << setw(25) << "MR. DANIYAL ALI" << right << setw(15) << "+92 333 0276929\n";
-                cout << left << setw(25) << "MS. AYESHA ZAFAR" << right << setw(15) << "+92 344 3822791\n";
-                cout << left << setw(25) << "MR. SYED ABDUL MUIZ" << right << setw(15) << "+92 341 2287624\n";
+                cout << "\nFor project support, contact your course instructor through the university's official channels.\n";
                 break;
             case 4:
                 cout << "\nEXITING THE PROGRAM...\n";
@@ -60,12 +59,23 @@ void RegisterUser() {
     string name, password, filename;
     cout << "\n---------- REGISTER NEW USER ----------\n";
 
-    cin.ignore();
+    cin.ignore(numeric_limits<streamsize>::max(), '\\n');
     cout << "ENTER YOUR NAME: ";
     getline(cin, name);
 
+    if (!IsValidUsername(name)) {
+        cout << "\\nERROR: USE 1-40 LETTERS, NUMBERS, SPACES, UNDERSCORES OR HYPHENS FOR THE USERNAME.\\n";
+        return;
+    }
+
     cout << "ENTER YOUR PASSWORD: ";
     getline(cin, password);
+    if (password.empty() || password.size() > 128) {
+        cout << "\\nERROR: PASSWORD MUST CONTAIN 1-128 CHARACTERS.\\n";
+        return;
+    }
+
+    cout << "\\nWARNING: This educational version stores passwords in local text files. Do not use a real password.\\n";
 
     filename = name + ".txt";	// Declaring filename which will be based on username.
 
@@ -94,9 +104,14 @@ void LoginMenu() {
     int choice;
     cout << "\n---------- LOGIN ----------\n";
 
-    cin.ignore();
+    cin.ignore(numeric_limits<streamsize>::max(), '\\n');
     cout << "ENTER YOUR NAME: ";
     getline(cin, username);
+
+    if (!IsValidUsername(username)) {
+        cout << "\\nERROR: INVALID USERNAME.\\n";
+        return;
+    }
 
     cout << "ENTER YOUR PASSWORD: ";
     getline(cin, password);
@@ -158,9 +173,12 @@ void AddExpense(const string& username) {
     cout << "\n---------- ADD EXPENSE ----------\n";
 
     try {
-        cin.ignore();
+        cin.ignore(numeric_limits<streamsize>::max(), '\\n');
         cout << "ENTER EXPENSE DESCRIPTION: ";
         getline(cin, description);
+        if (description.empty() || description.find(':') != string::npos) {
+            throw invalid_argument("DESCRIPTION MUST NOT BE EMPTY OR CONTAIN ':'");
+        }
 
         cout << "ENTER AMOUNT: ";
         if (!(cin >> amount) || amount <= 0) {
@@ -322,6 +340,18 @@ string CategoryToString(Category cat) {
         case ENTERTAINMENT: return "ENTERTAINMENT";
         default: return "OTHER";
     }
+}
+
+bool IsValidUsername(const string& username) {
+    if (username.empty() || username.size() > 40 || username == "." || username == "..") {
+        return false;
+    }
+    for (unsigned char ch : username) {
+        if (!isalnum(ch) && ch != ' ' && ch != '_' && ch != '-') {
+            return false;
+        }
+    }
+    return true;
 }
 
 void HandleInvalidInput(int maxChoice) {
