@@ -59,23 +59,23 @@ void RegisterUser() {
     string name, password, filename;
     cout << "\n---------- REGISTER NEW USER ----------\n";
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "ENTER YOUR NAME: ";
     getline(cin, name);
 
     if (!IsValidUsername(name)) {
-        cout << "\\nERROR: USE 1-40 LETTERS, NUMBERS, SPACES, UNDERSCORES OR HYPHENS FOR THE USERNAME.\\n";
+        cout << "\nERROR: USE 1-40 LETTERS, NUMBERS, SPACES, UNDERSCORES OR HYPHENS FOR THE USERNAME.\n";
         return;
     }
 
     cout << "ENTER YOUR PASSWORD: ";
     getline(cin, password);
     if (password.empty() || password.size() > 128) {
-        cout << "\\nERROR: PASSWORD MUST CONTAIN 1-128 CHARACTERS.\\n";
+        cout << "\nERROR: PASSWORD MUST CONTAIN 1-128 CHARACTERS.\n";
         return;
     }
 
-    cout << "\\nWARNING: This educational version stores passwords in local text files. Do not use a real password.\\n";
+    cout << "\nWARNING: This educational version stores passwords in local text files. Do not use a real password.\n";
 
     filename = name + ".txt";	// Declaring filename which will be based on username.
 
@@ -104,12 +104,12 @@ void LoginMenu() {
     int choice;
     cout << "\n---------- LOGIN ----------\n";
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "ENTER YOUR NAME: ";
     getline(cin, username);
 
     if (!IsValidUsername(username)) {
-        cout << "\\nERROR: INVALID USERNAME.\\n";
+        cout << "\nERROR: INVALID USERNAME.\n";
         return;
     }
 
@@ -173,7 +173,7 @@ void AddExpense(const string& username) {
     cout << "\n---------- ADD EXPENSE ----------\n";
 
     try {
-        cin.ignore(numeric_limits<streamsize>::max(), '\\n');
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "ENTER EXPENSE DESCRIPTION: ";
         getline(cin, description);
         if (description.empty() || description.find(':') != string::npos) {
